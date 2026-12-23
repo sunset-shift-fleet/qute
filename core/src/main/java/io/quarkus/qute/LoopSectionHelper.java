@@ -38,12 +38,12 @@ public class LoopSectionHelper implements SectionHelper {
             // Ideally, we should not block here but we still need to retain the order of results 
             List<CompletionStage<ResultNode>> results = new ArrayList<>();
             Iterator<?> iterator;
-            if (it instanceof Iterable<?> iterable1) {
-                iterator = iterable1.iterator();
-            } else if (it instanceof Map<?, ?> map) {
-                iterator = map.entrySet().iterator();
-            } else if (it instanceof Stream<?> stream) {
-                iterator = stream.sequential().iterator();
+            if (it instanceof Iterable) {
+                iterator = ((Iterable<?>) it).iterator();
+            } else if (it instanceof Map) {
+                iterator = ((Map<?, ?>) it).entrySet().iterator();
+            } else if (it instanceof Stream) {
+                iterator = ((Stream<?>) it).sequential().iterator();
             } else {
                 throw new IllegalStateException("Cannot iterate over: " + it);
             }
