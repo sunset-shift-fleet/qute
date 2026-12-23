@@ -247,16 +247,16 @@ public class IfSectionHelper implements SectionHelper {
 
     static BigDecimal getDecimal(Object value) {
         BigDecimal decimal;
-        if (value instanceof BigDecimal) {
-            decimal = (BigDecimal) value;
-        } else if (value instanceof BigInteger) {
-            decimal = new BigDecimal((BigInteger) value);
-        } else if (value instanceof Long) {
-            decimal = new BigDecimal((Long) value);
-        } else if (value instanceof Integer) {
-            decimal = new BigDecimal((Integer) value);
-        } else if (value instanceof Double) {
-            decimal = new BigDecimal((Double) value);
+        if (value instanceof BigDecimal bigDecimal) {
+            decimal = bigDecimal;
+        } else if (value instanceof BigInteger integer1) {
+            decimal = new BigDecimal(integer1);
+        } else if (value instanceof Long long1) {
+            decimal = new BigDecimal(long1);
+        } else if (value instanceof Integer integer) {
+            decimal = new BigDecimal(integer);
+        } else if (value instanceof Double double1) {
+            decimal = new BigDecimal(double1);
         } else if (value instanceof String) {
             decimal = new BigDecimal(value.toString());
         } else {

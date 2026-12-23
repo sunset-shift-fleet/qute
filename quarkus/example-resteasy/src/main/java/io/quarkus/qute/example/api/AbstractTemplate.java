@@ -5,7 +5,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -105,7 +104,7 @@ public abstract class AbstractTemplate {
         try {
             // FIXME: get this damn variants list at compile-time
             URL templateRoot = Thread.currentThread().getContextClassLoader().getResource("META-INF/resources/templates/"+templateDir);
-            Path templateRootPath = Paths.get(templateRoot.toURI());
+            Path templateRootPath = Path.of(templateRoot.toURI());
             Files.walk(templateRootPath, 1)
             .map(path2 -> templateRootPath.relativize(path2).toString())
             .filter(entry -> !entry.equals(namePart) && entry.startsWith(namePart))

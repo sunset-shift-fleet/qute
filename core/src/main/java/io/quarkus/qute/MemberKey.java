@@ -75,8 +75,7 @@ final class MemberKey {
     }
 
     static MemberKey newInstance(Object contextObject, String name) {
-        if (contextObject instanceof Class<?>) {
-            Class<?> clazz = (Class<?>) contextObject;
+        if (contextObject instanceof Class<?> clazz) {
             if (clazz.isEnum() && ("values".equals(name) || isConstantName(clazz, name))) {
                 // Special handling for enums - allows to access values() and constants
                 return new MemberKey(clazz, name);

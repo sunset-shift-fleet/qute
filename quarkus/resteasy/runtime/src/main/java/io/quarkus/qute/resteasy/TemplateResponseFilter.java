@@ -28,12 +28,11 @@ public class TemplateResponseFilter implements ContainerResponseFilter {
     public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext)
             throws IOException {
         Object entity = responseContext.getEntity();
-        if (entity instanceof Template.Rendering) {
+        if (entity instanceof Template.Rendering rendering) {
             SuspendableContainerResponseContext ctx = (SuspendableContainerResponseContext) responseContext;
             ctx.suspend();
 
             MediaType mediaType;
-            Template.Rendering rendering = (Rendering) entity;
 
             if (rendering.getAttribute(VariantTemplate.VARIANTS) != null) {
                 @SuppressWarnings("unchecked")

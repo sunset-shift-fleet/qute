@@ -1,7 +1,7 @@
 package io.quarkus.qute.example.api;
 
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.concurrent.CompletionStage;
 
@@ -61,7 +61,7 @@ public class TemplateInstance extends AbstractTemplate {
 		if(selectedVariant == null) {
 		    // if it does not exist, that's special
 		    String template = variants.defaultTemplate;
-		    if(Files.exists(Paths.get(template)))
+		    if(Files.exists(Path.of(template)))
 		        return template;
 		    throw new WebApplicationException(Status.NOT_ACCEPTABLE);
 		}
